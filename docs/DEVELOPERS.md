@@ -195,8 +195,9 @@ service to reverse-engineer.
   free; each check exists because something broke once, and each explains why
   in its own header. Add yours next to them.
 - **The study bot is client-side** — the page calls OpenRouter with the
-  student's key. Point it at another provider by editing one adapter; the model
-  catalogue itself is data (`models.yaml`, served at `/api/models`).
+  student's key, or the student's own OpenAI-compatible server if they set one
+  (`botOwn`, `tests/test_bot_own_server.py`). The model catalogue itself is data
+  (`models.yaml`, served at `/api/models`).
 
 ## The lifecycle, and how to measure it
 

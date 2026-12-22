@@ -9,6 +9,8 @@
 
 <!-- One line per change a user will notice: `- **Short name:** what changed and why it matters.` -->
 
+- **Study bot with your own server:** besides OpenRouter, the bot can ask any OpenAI-compatible server you run (Ollama, LM Studio, llama.cpp, vLLM, LiteLLM), with no key and without your questions leaving your network. Optional: nothing changes if you do not set it.
+
 ## Upgrade notes
 
 <!-- What an operator must do or watch when upgrading (a new required value, a changed default). -->

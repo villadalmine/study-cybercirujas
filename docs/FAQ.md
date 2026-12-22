@@ -365,13 +365,22 @@ Every topic page shows which model wrote it (the API's `generated_by`).
 **How does the study bot work, and where is my key?**
 You paste your own OpenRouter key; it is stored in your browser's
 `localStorage` and sent only to openrouter.ai, never to this server
-(`teach/web/index.html`, around line 571). The page loads the topic you picked
+(`teach/web/index.html`, section `study bot`). The page loads the topic you picked
 and puts the whole file in the prompt; there is no vector database
 ([STUDY_BOT_DESIGN.md](STUDY_BOT_DESIGN.md)). It is the one feature that uses
 a third party, labelled as not sovereign in the README. Its model list
 (`models.yaml`) is checked against OpenRouter by a weekly CronJob that runs
 `scripts/check_models.py` (`make check-models` locally)
 ([OPERATING → Unattended generation timer](OPERATING.md#unattended-generation-timer)).
+
+**Can I use the bot without OpenRouter?**
+Yes. Open "Use my own server" on the Bot page and enter the address and model of
+any OpenAI-compatible server (Ollama, LM Studio, llama.cpp, vLLM, LiteLLM…). It
+needs no key unless your server does, your questions go only there, and if it
+fails the page says so instead of falling back to OpenRouter
+(`tests/test_bot_own_server.py`). A topic that does not fit the model's context
+is cut to the sections that match the question, and the answer says how many
+([STUDY_BOT_DESIGN → The student's own server](STUDY_BOT_DESIGN.md#the-students-own-server-2026-12-22)).
 
 **Can I use the corpus from my own agent?**
 Yes, through the read-only MCP server (`teach/mcp_server.py`, `make mcp-check`).
