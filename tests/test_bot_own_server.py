@@ -24,21 +24,27 @@ Object.assign(els, { bm: el({ value: 'openai/gpt-5-mini' }), bx: el({ value: 'co
 globalThis.document = { getElementById: (id) => els[id] || (els[id] = el()), querySelector: () => el(), documentElement: {}, addEventListener() {} };
 globalThis.window = { scrollTo() {}, addEventListener() {} };
 globalThis.location = { origin: 'https://study.example' };
-globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
-const topic = Array.from({ length: 40 }, (_, i) => `## Part ${i}\n` + 'river mountain forest '.repeat(60)).join('\n')
+globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { if (SETUP.noStore) throw new Error('blocked'); store[k] = v; }, removeItem: (k) => { delete store[k]; } };
+const filler = SETUP.text || Array.from({ length: 40 }, (_, i) => `## Part ${i}\n` + 'river mountain forest '.repeat(60)).join('\n')
   + '\n## Accounts\nThe password hashes live in /etc/shadow.\n```bash\n# not a heading\nls\n```\n';
+const topic = filler;
+const ids = SETUP.ids || ['1.1'];
 globalThis.fetch = async (url, o = {}) => {
   calls.push({ url: String(url), headers: o.headers || {}, body: o.body ? JSON.parse(o.body) : null });
   const ok = (d) => ({ ok: true, status: 200, json: async () => d });
   if (/chat\/completions$/.test(url)) {
+    if (SETUP.onChat) eval(SETUP.onChat);
+    if (SETUP.empty) return ok({ choices: [] });
     if (SETUP.down) throw new TypeError('Failed to fetch');
     if (SETUP.http) return { ok: false, status: SETUP.http, json: async () => { throw new Error('not json'); } };
     const asksIds = /JSON array of its ids/.test(calls.at(-1).body.messages[0].content);
-    return ok({ choices: [{ message: { content: asksIds ? '["1.1"]' : 'In /etc/shadow.' }, finish_reason: 'stop' }], usage: {} });
+    return ok({ choices: [{ message: { content: asksIds ? JSON.stringify(ids) : SETUP.reply || 'In /etc/shadow.' }, finish_reason: 'stop' }], usage: {} });
   }
   if (/\/models$/.test(url) && !String(url).startsWith('/')) return ok({ data: [{ id: 'local-one' }] });
+  if (SETUP.siteDown && /\/api\/certs/.test(url)) throw new TypeError('Failed to fetch');
+  if (/\/api\/paths/.test(url)) return ok({ road: { name: 'Road', steps: [['cka'], ['ckad'], ['cks']] } });
   if (/\/topics\//.test(url)) return ok({ content: topic, exercises: '', generated_by: {} });
-  if (/\/api\/certs\//.test(url)) return ok({ cert: { name: 'CKA' }, topics: [{ id: '1.1', title: 'Accounts', available: true }] });
+  if (/\/api\/certs\//.test(url)) return ok({ cert: { name: 'CKA' }, topics: ids.map((id) => ({ id, title: 'Accounts', available: true })) });
   return ok({});
 };
 """
@@ -48,7 +54,7 @@ LANG = 'en'; BOT_MODELS = { tiers: { low: [{ id: 'openai/gpt-5-mini', tools: 'ca
 (async () => {
   RUN;
   const html = (id) => (els[id] ? els[id].innerHTML || els[id].textContent : '');
-  console.log('@@' + JSON.stringify({ calls, out: html('bout'), now: html('bnow'), test: html('ot'), store }));
+  console.log('@@' + JSON.stringify({ calls, extra: typeof EXTRA === 'undefined' ? null : EXTRA, off: Object.fromEntries(['bk', 'bm', 'be'].map((i) => [i, !!(els[i] && els[i].disabled)])), out: html('bout'), now: html('bnow'), test: html('ot'), store }));
 })();
 """
 
@@ -115,7 +121,7 @@ class OwnServerTests(unittest.TestCase):
 
     def test_a_long_conversation_is_trimmed_to_the_context(self):
         turns = [{"role": r, "content": f"{i}" + "x" * 1200} for i in range(3) for r in ("user", "assistant")]
-        run = f"BOT.hist = {json.dumps(turns)}; await botAsk()"
+        run = f"BOT.hist = {json.dumps(turns)}.map((m) => Object.assign(m, {{ to: botPlace(botOwn()) }})); await botAsk()"
         self.assertEqual(len(chats(ask(store={}, history=True, run=run))[0]["body"]["messages"]), 8)
         self.assertEqual(len(chats(ask(store=own(), history=True, run=run))[0]["body"]["messages"]), 4)   # the last turn fits
         self.assertEqual(len(chats(ask(store=own(ctx=4096), history=True, run=run))[0]["body"]["messages"]), 2)
@@ -143,11 +149,110 @@ class OwnServerTests(unittest.TestCase):
         result = ask(store={}, run=run)
         self.assertEqual([c["url"] for c in result["calls"] if "11434" in c["url"]], ["http://localhost:11434/v1/models"])
         self.assertIn("local-one", result["test"])
+        self.assertIn('<option value="local-one">', ask(store={}, run=run + "; globalThis.EXTRA = $('oml').innerHTML")["extra"])
         self.assertEqual(json.loads(result["store"]["bot_own"])["model"], "local-one")
+
+    # --- what the review of #366 broke without a test noticing
+
+    def fits(self, call, ctx):
+        size = "ownTokens(" + json.dumps("".join(m["content"] for m in call["body"]["messages"])) + ")"
+        tokens = ask(store={}, run=f"globalThis.EXTRA = {size}")["extra"]
+        self.assertLessEqual(tokens + call["body"]["max_tokens"], ctx)
+
+    def test_the_own_key_never_reaches_openrouter(self):
+        off = {"bot_own": json.dumps({"on": False, "url": "http://localhost:1/v1", "model": "x", "key": "MINE"})}
+        self.assertNotIn("MINE", json.dumps(ask(store=off)["calls"]))
+
+    def test_a_conversation_stays_where_it_was_said(self):
+        switch = "$('oo').checked = %s; $('ou').value = 'http://localhost:11434/v1'; $('om').value = 'local-one'; ownSave();"
+        for first, second in (("true", "false"), ("false", "true")):
+            run = f"{switch % first} $('bq').value = 'PRIVATE'; await botAsk(); {switch % second} $('bq').value = 'other'; await botAsk()"
+            one, two = chats(ask(store={}, history=True, run=run))
+            self.assertIn("PRIVATE", json.dumps(one["body"]))
+            self.assertNotEqual(one["url"], two["url"])
+            self.assertNotIn("PRIVATE", json.dumps(two["body"]))
+        back = f"{switch % 'true'} $('bq').value = 'PRIVATE'; await botAsk(); await botAsk()"
+        self.assertEqual(len(chats(ask(store={}, history=True, run=back))[1]["body"]["messages"]), 4)
+
+    def test_a_question_does_not_change_address_halfway(self):
+        flip = "store.bot_own = '{}'; OWN_FORM = null"
+        first, second = chats(ask(store=own(), topic="", onChat=flip))
+        self.assertEqual({first["url"], second["url"]}, {"http://localhost:11434/v1/chat/completions"})
+        self.assertEqual(second["body"]["model"], "local-one")
+
+    def test_a_browser_that_does_not_store_still_obeys_the_box(self):
+        run = "$('oo').checked = true; $('ou').value = 'http://localhost:11434/v1'; $('om').value = 'local-one'; ownSave(); await botAsk()"
+        call, = chats(ask(store={}, noStore=True, run=run))
+        self.assertTrue(call["url"].startswith("http://localhost:11434/"))
+
+    def test_the_openrouter_controls_switch_off_and_on(self):
+        run = "$('oo').checked = %s; $('oc').value = '1024'; ownSave()"
+        self.assertEqual(ask(store={}, run=run % "true")["off"], {"bk": True, "bm": True, "be": True})
+        self.assertEqual(ask(store=own(), run=run % "false")["off"], {"bk": False, "bm": False, "be": False})
+        self.assertEqual(ask(store={}, run=(run % "true") + "; globalThis.EXTRA = [$('oc').value, ownRead().ctx]")["extra"], [2048, 2048])
+
+    def test_drawing_the_page_does_not_invent_an_estimate(self):
+        self.assertEqual(ask(store={}, run="ownApply(); globalThis.EXTRA = $('best') ? $('best').textContent : ''")["extra"], "")
+
+    def test_what_the_server_or_the_form_says_is_text_not_html(self):
+        bad = '"><img src=x onerror=alert(1)>'
+        self.assertNotIn("<img", ask(store=own(model=bad))["now"])
+        form = ask(store=own(model=bad, url=bad, key=bad), run="globalThis.EXTRA = ownForm()")["extra"]
+        self.assertNotIn("<img", form)
+
+    def test_chinese_and_japanese_count_one_token_per_character(self):
+        self.assertEqual(ask(store={}, run="globalThis.EXTRA = [ownTokens('用户帐户'), ownTokens('ひらがな'), ownTokens('abcdef')]")["extra"], [4, 4, 2])
+        text = "\n".join(f"## 部分 {i}\n" + "河流山脉森林" * 80 for i in range(40))
+        call, = chats(ask(store=own(), text=text, q="河流在哪里？"))
+        self.fits(call, 8192)
+
+    def test_a_long_question_leaves_less_room_for_material(self):
+        call, = chats(ask(store=own(), q="hashes " * 900))
+        self.fits(call, 8192)
+        result = ask(store=own(ctx=2048), q="hashes " * 900)
+        self.assertEqual(chats(result), [])   # it cannot fit: said, not cut in silence
+        self.assertIn("does not fit in the context", result["now"])
+
+    def test_one_huge_section_sends_its_beginning(self):
+        call, = chats(ask(store=own(ctx=2048), text="## Only\n" + "alpha beta " * 5000))
+        self.assertIn("alpha beta", call["body"]["messages"][0]["content"])
+        self.fits(call, 2048)
+
+    def test_two_letter_commands_count_as_words(self):
+        text = "\n".join(f"## Part {i}\n" + "river mountain " * 90 for i in range(40)) + "\n## Listing\nls shows files. " + "valley stone " * 90
+        call, = chats(ask(store=own(ctx=2048), text=text, q="ls?"))
+        self.assertIn("ls shows files", call["body"]["messages"][0]["content"])
+
+    def test_a_whole_certification_on_a_small_context_sends_fewer_topics(self):
+        ids = ["1.1", "1.2", "1.3", "1.4"]
+        for ctx, topics in ((2048, 1), (8192, 4)):
+            result = ask(store=own(ctx=ctx), topic="", ids=ids)
+            last = chats(result)[-1]
+            self.fits(last, ctx)
+            self.assertIn("password hashes live", last["body"]["messages"][-1]["content"])
+            self.assertEqual(sum(f"--- {i} ---" in last["body"]["messages"][-1]["content"] for i in ids), topics)
+            self.assertEqual(sum(i in result["now"].split("topic sections")[0] for i in ids), topics)
+            self.assertRegex(result["now"], r"topic sections sent: \d+/\d+")
+
+    def career(self, **setup):
+        return ask(run="botSelection = () => ({ picked: 'path:road', path: 'road', cert: '', topic: '', mode: 'none' }); await botAsk('plan')", **setup)
+
+    def test_a_career_fits_and_reports_the_real_error(self):
+        result = self.career(store=own(), reply="long note " * 900)
+        self.assertEqual(len(chats(result)), 4)
+        for call in chats(result):
+            self.fits(call, 8192)
+        self.assertIn("CORS", self.career(store=own(), down=True)["now"])
+        self.assertIn("HTTP 401", self.career(store=own(), http=401)["now"])
+
+    def test_each_failure_is_blamed_on_who_failed(self):
+        self.assertIn("HTTP 200", ask(store=own(), empty=True)["now"])
+        self.assertNotIn("CORS", ask(store=own(), empty=True)["now"])
+        self.assertNotIn("CORS", ask(store=own(), topic="", siteDown=True)["now"])
 
     def test_every_language_has_every_string(self):
         html = INDEX.read_text(encoding="utf-8")
-        for key in ("ownTitle", "ownUse", "ownUrl", "ownModel", "ownKey", "ownCtx", "ownTest", "ownOk", "ownNote", "ownErr", "ownNet", "ownBad", "ownFit"):
+        for key in ("ownTitle", "ownUse", "ownUrl", "ownModel", "ownKey", "ownCtx", "ownTest", "ownOk", "ownNote", "ownErr", "ownNet", "ownLong", "ownBad", "ownFit"):
             self.assertEqual(len(re.findall(rf"\b{key}: '", html)), 7, key)
 
 

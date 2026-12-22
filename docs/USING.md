@@ -240,11 +240,13 @@ sends the questions to any OpenAI-compatible address instead, with no OpenRouter
 key. For example, with Ollama on your machine:
 
 ```bash
-OLLAMA_ORIGINS=https://study.cybercirujas.club ollama serve
+OLLAMA_ORIGINS=https://study.cybercirujas.club OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 ```
 
-Address `http://localhost:11434/v1`, the model you pulled, and its context (8192
-is a safe start). "Test" lists the models the server has. If you run the site
+Address `http://localhost:11434/v1`, the model you pulled, and as context the
+same number you gave the server: Ollama's own default can be 4096, and it cuts a
+longer question without saying so. Safari does not let an https page reach
+`http://localhost`; use Chrome or Firefox. "Test" lists the models the server has. If you run the site
 yourself, allow its address instead (`http://localhost:8000`).
 
 ## REST API

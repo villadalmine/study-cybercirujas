@@ -375,7 +375,7 @@ a third party, labelled as not sovereign in the README. Its model list
 
 **Can I use the bot without OpenRouter?**
 Yes. Open "Use my own server" on the Bot page and enter the address and model of
-any OpenAI-compatible server (Ollama, LM Studio, llama.cpp, vLLM, LiteLLM…). It
+an OpenAI-compatible server (Ollama, LM Studio, llama.cpp, vLLM, LiteLLM…). It
 needs no key unless your server does, your questions go only there, and if it
 fails the page says so instead of falling back to OpenRouter
 (`tests/test_bot_own_server.py`). A topic that does not fit the model's context

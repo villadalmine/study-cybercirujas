@@ -784,9 +784,11 @@ MCP as its own piece reusing the same contract.
 
 OpenRouter is the default, not a requirement. A closed-by-default section of the
 Bot page, "Use my own server", takes an address, a model, an optional key and the
-model's context, and from then on `botSend` posts to that address instead. Any
-server with the OpenAI chat API works: Ollama, LM Studio, llama.cpp, vLLM,
-LiteLLM, or a small board with an NPU. The page does not know or name the
+model's context, and from then on `botSend` posts to that address instead. It is
+written for any server with the OpenAI chat API (Ollama, LM Studio, llama.cpp,
+vLLM, LiteLLM, or a small board with an NPU). **Tried for real with one**: an
+RKLLM server on an NPU, behind a small CORS bridge. The others should work and
+were not run. The page does not know or name the
 hardware, nothing is deployed, and a visitor who never opens it gets exactly the
 bot they had.
 
@@ -796,8 +798,11 @@ who does not want their questions to **leave the house**.
 | Decision | Why |
 |---|---|
 | The two keys live apart and neither is sent to the other's address | Pointing the bot at a server must not hand it the OpenRouter key |
+| Where a question goes is decided once, in `botAsk` | A certification takes two calls: ticking a box between them must not change the address |
+| Each turn of the conversation remembers where it was said (`botPlace`) | "Remember the conversation" would otherwise carry a private question to OpenRouter after the option is switched off |
+| `botSend` refuses what does not fit the context | A server that receives too much cuts it without a word |
 | An incomplete form is an error on screen, never a fallback to OpenRouter | Falling back would spend money on a question meant to stay home |
-| The material is cut to the context (`ownFit`) and the answer says how much was sent | A topic is 15-35k tokens and a local model often reads 8k. A server that receives more cuts it in silence. The sections that match the question win (BM25), in the order of the topic |
+| The material is cut to the context (`ownFit`) and the answer says how much was sent | A topic is 15-35k tokens and a local model often reads 8k. A server that receives more cuts it in silence. The sections that match the question win (BM25), in the order of the topic. On a small context a whole certification reads fewer topics, and the note names only those |
 | A quarter of the context is kept for the answer | The same window holds both |
 | Whole-certification questions use the two-round-trip path | It needs no tool calling, which was never measured on that model |
 | Not counted in `/api/bot/used` | The counters describe `models.yaml`; a private server is nobody's business |
@@ -811,7 +816,9 @@ than the ones in `models.yaml`; the disclaimer under the answer is the same.
 
 What the student has to do on their side: allow this site in the server (CORS;
 `OLLAMA_ORIGINS` in Ollama) and, when the site is served over https, serve the
-model over https too. `http://localhost` is the exception browsers accept.
+model over https too. `http://localhost` is an exception in Chrome and Firefox,
+not in Safari, and recent Chrome versions ask for permission to reach the local
+network ([MDN: mixed content](https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content)).
 
 ## Alternatives considered
 
@@ -824,8 +831,9 @@ model over https too. `http://localhost` is the exception browsers accept.
   the critical path of a study session.
 - **Other BYO providers** (Anthropic, OpenAI direct) — both are viable
   later with the same shape; OpenRouter is first because one key reaches
-  every model and it already permits browser calls. Any of them with an
-  OpenAI-compatible address can be entered today as an own server.
+  every model and it already permits browser calls. One that has an
+  OpenAI-compatible address and allows calls from a browser (CORS) can be entered
+  as an own server; Anthropic's does not answer that way.
 - **Pre-generated exercise bank** (the audit's suggestion) — still a good
   idea and **orthogonal**: it makes the free path useful for students with
   no key at all. Worth doing, but it is content generation, not this
