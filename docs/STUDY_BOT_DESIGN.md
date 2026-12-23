@@ -803,6 +803,7 @@ who does not want their questions to **leave the house**.
 | `botSend` refuses what does not fit the context | A server that receives too much cuts it without a word |
 | An incomplete form is an error on screen, never a fallback to OpenRouter | Falling back would spend money on a question meant to stay home |
 | The material is cut to the context (`ownFit`) and the answer says how much was sent | A topic is 15-35k tokens and a local model often reads 8k. A server that receives more cuts it in silence. The sections that match the question win (BM25), in the order of the topic. On a small context a whole certification reads fewer topics, and the note names only those |
+| The conversation takes at most a quarter of the context; the last turn is shortened, not dropped, and the page says so | It used to disappear when an answer was longer than a tenth of the context, an ordinary length, and "and the second one?" reached a model that had not seen the first |
 | A quarter of the context is kept for the answer | The same window holds both |
 | Whole-certification questions use the two-round-trip path | It needs no tool calling, which was never measured on that model |
 | Not counted in `/api/bot/used` | The counters describe `models.yaml`; a private server is nobody's business |

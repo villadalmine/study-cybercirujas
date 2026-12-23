@@ -19,7 +19,7 @@ if (SETUP.noKey) delete store.or_key;
 const calls = [], els = {};
 const el = (v) => Object.assign({ value: '', innerHTML: '', textContent: '', disabled: false, checked: false,
   selectedOptions: [{ dataset: {} }], removeAttribute() {}, insertAdjacentHTML() {} }, v);
-Object.assign(els, { bm: el({ value: 'openai/gpt-5-mini' }), bx: el({ value: 'content' }), bc: el({ value: 'cka' }),
+Object.assign(els, { bm: el({ value: 'openai/gpt-5-mini', selectedOptions: [{ dataset: { t: 'effort' } }] }), be: el({ value: 'low' }), bx: el({ value: 'content' }), bc: el({ value: 'cka' }),
   bt: el({ value: SETUP.topic === undefined ? '1.1' : SETUP.topic }), bq: el({ value: SETUP.q || 'where are the password hashes?' }), bh: el({ checked: !!SETUP.history }) });
 globalThis.document = { getElementById: (id) => els[id] || (els[id] = el()), querySelector: () => el(), documentElement: {}, addEventListener() {} };
 globalThis.window = { scrollTo() {}, addEventListener() {} };
@@ -87,6 +87,7 @@ class OwnServerTests(unittest.TestCase):
             self.assertEqual(call["headers"]["Authorization"], "Bearer OPENROUTER-SECRET")
             self.assertEqual((call["body"]["model"], call["body"]["max_tokens"]), ("openai/gpt-5-mini", 2000))
             self.assertIn("Part 39", call["body"]["messages"][0]["content"])   # the whole topic, as before
+            self.assertEqual(call["body"]["reasoning"], {"effort": "low"})
 
     def test_no_key_and_no_server_sends_nothing(self):
         result = ask(store={}, noKey=True)
@@ -123,8 +124,24 @@ class OwnServerTests(unittest.TestCase):
         turns = [{"role": r, "content": f"{i}" + "x" * 1200} for i in range(3) for r in ("user", "assistant")]
         run = f"BOT.hist = {json.dumps(turns)}.map((m) => Object.assign(m, {{ to: botPlace(botOwn()) }})); await botAsk()"
         self.assertEqual(len(chats(ask(store={}, history=True, run=run))[0]["body"]["messages"]), 8)
-        self.assertEqual(len(chats(ask(store=own(), history=True, run=run))[0]["body"]["messages"]), 4)   # the last turn fits
-        self.assertEqual(len(chats(ask(store=own(ctx=4096), history=True, run=run))[0]["body"]["messages"]), 2)
+        for ctx, messages in ((8192, 6), (4096, 4), (2048, 4)):   # two turns, one, one shortened
+            result = ask(store=own(ctx=ctx), history=True, run=run)
+            call, = chats(result)
+            self.assertEqual(len(call["body"]["messages"]), messages)
+            self.fits(call, ctx)
+            self.assertIn("conversation was shortened", result["now"])
+
+    def test_an_ordinary_long_answer_is_remembered_whole(self):
+        run = "await botAsk(); $('bq').value = 'and the second one?'; await botAsk()"
+        for reply in ("a" * 4000, "\u7532" * 1500):
+            for topic in ("1.1", ""):
+                result = ask(store=own(), history=True, reply=reply, run=run, topic=topic)
+                self.assertIn(reply, json.dumps(chats(result)[-1]["body"]["messages"][1:3], ensure_ascii=False))
+                self.assertNotIn("shortened", result["now"])
+                self.fits(chats(result)[-1], 8192)
+        short = ask(store=own(ctx=4096), history=True, reply="a" * 6000, run=run)
+        self.assertIn("a" * 1000, chats(short)[-1]["body"]["messages"][2]["content"])
+        self.assertIn("conversation was shortened", short["now"])
 
     def test_whole_certification_works_without_tools(self):
         first, second = chats(ask(store=own(), topic=""))
@@ -149,6 +166,10 @@ class OwnServerTests(unittest.TestCase):
         result = ask(store={}, run=run)
         self.assertEqual([c["url"] for c in result["calls"] if "11434" in c["url"]], ["http://localhost:11434/v1/models"])
         self.assertIn("local-one", result["test"])
+        self.assertNotIn("OPENROUTER-SECRET", json.dumps(result["calls"]))
+        headers = [c["headers"] for c in ask(store={}, run="$('ok').value = 'MINE'; " + run)["calls"] if "11434" in c["url"]]
+        self.assertEqual([h.get("Authorization") for h in headers], ["Bearer MINE"])
+        self.assertNotIn("Authorization", [c for c in result["calls"] if "11434" in c["url"]][0]["headers"])
         self.assertIn('<option value="local-one">', ask(store={}, run=run + "; globalThis.EXTRA = $('oml').innerHTML")["extra"])
         self.assertEqual(json.loads(result["store"]["bot_own"])["model"], "local-one")
 
@@ -167,10 +188,12 @@ class OwnServerTests(unittest.TestCase):
         switch = "$('oo').checked = %s; $('ou').value = 'http://localhost:11434/v1'; $('om').value = 'local-one'; ownSave();"
         for first, second in (("true", "false"), ("false", "true")):
             run = f"{switch % first} $('bq').value = 'PRIVATE'; await botAsk(); {switch % second} $('bq').value = 'other'; await botAsk()"
-            one, two = chats(ask(store={}, history=True, run=run))
-            self.assertIn("PRIVATE", json.dumps(one["body"]))
-            self.assertNotEqual(one["url"], two["url"])
-            self.assertNotIn("PRIVATE", json.dumps(two["body"]))
+            for topic in ("1.1", ""):   # one topic, and the whole certification
+                calls = chats(ask(store={}, history=True, run=run, topic=topic))
+                asked = [c for c in calls if "PRIVATE" in json.dumps(c["body"])]
+                self.assertTrue(asked)
+                self.assertEqual({c["url"] for c in asked}, {calls[0]["url"]})
+                self.assertNotEqual(calls[0]["url"], calls[-1]["url"])
         back = f"{switch % 'true'} $('bq').value = 'PRIVATE'; await botAsk(); await botAsk()"
         self.assertEqual(len(chats(ask(store={}, history=True, run=back))[1]["body"]["messages"]), 4)
 
@@ -216,6 +239,10 @@ class OwnServerTests(unittest.TestCase):
         result = ask(store=own(ctx=2048), q="hashes " * 900)
         self.assertEqual(chats(result), [])   # it cannot fit: said, not cut in silence
         self.assertIn("does not fit in the context", result["now"])
+        for size in range(3000, 4200, 100):   # never an answer "from the material" that carried none
+            result = ask(store=own(ctx=2048), q="hashes " * (size // 7))
+            for call in chats(result):
+                self.assertIn("Use ONLY the material", call["body"]["messages"][0]["content"])
 
     def test_one_huge_section_sends_its_beginning(self):
         call, = chats(ask(store=own(ctx=2048), text="## Only\n" + "alpha beta " * 5000))
@@ -239,6 +266,9 @@ class OwnServerTests(unittest.TestCase):
     def test_a_hash_inside_code_is_not_a_heading_and_long_sections_are_split(self):
         run = "globalThis.EXTRA = [ownFit('## A\\n```\\n# comment\\nls\\n```\\n## B\\nx', 'q', 999).total, ownFit('## A\\n' + 'word '.repeat(4000), 'q', 99999).total]"
         self.assertEqual(ask(store={}, run=run)["extra"], [2, 6])
+        lines = "## A\n" + "\n".join(f"line {i} of a long section" for i in range(900)) + "\n## B\n" + "other " * 3000
+        text = ask(store={}, run=f"globalThis.EXTRA = ownFit({json.dumps(lines)}, 'line', 9000).text")["extra"]
+        self.assertIn(lines[:20000], text)   # what goes together arrives as it was written
 
     def test_another_tab_does_not_move_a_ticked_box(self):
         call, = chats(ask(store=own(), run="ownForm(); store.bot_own = JSON.stringify({ on: false }); await botAsk()"))
@@ -273,6 +303,8 @@ class OwnServerTests(unittest.TestCase):
         self.assertEqual(len(chats(result)), 4)
         for call in chats(result):
             self.fits(call, 8192)
+        self.assertIn("notes were shortened", result["now"])
+        self.assertNotIn("was cut off", result["now"])   # the model did finish
         self.assertIn("CORS", self.career(store=own(), down=True)["now"])
         self.assertIn("HTTP 401", self.career(store=own(), http=401)["now"])
 
@@ -283,7 +315,7 @@ class OwnServerTests(unittest.TestCase):
 
     def test_every_language_has_every_string(self):
         html = INDEX.read_text(encoding="utf-8")
-        for key in ("ownTitle", "ownUse", "ownUrl", "ownModel", "ownKey", "ownCtx", "ownTest", "ownOk", "ownNote", "ownErr", "ownNet", "ownLong", "ownBad", "ownFit"):
+        for key in ("ownTitle", "ownUse", "ownUrl", "ownModel", "ownKey", "ownCtx", "ownTest", "ownOk", "ownNote", "ownErr", "ownNet", "ownLong", "ownBad", "ownFit", "ownHist", "ownNotes"):
             self.assertEqual(len(re.findall(rf"\b{key}: '", html)), 7, key)
 
 
