@@ -36,11 +36,11 @@ globalThis.fetch = async (url, o = {}) => {
     if (SETUP.onChat) eval(SETUP.onChat);
     if (SETUP.empty) return ok({ choices: [] });
     if (SETUP.down) throw new TypeError('Failed to fetch');
-    if (SETUP.http) return { ok: false, status: SETUP.http, json: async () => { throw new Error('not json'); } };
+    if (SETUP.http) return { ok: false, status: SETUP.http, json: async () => { if (SETUP.why) return { error: { message: SETUP.why } }; throw new Error('not json'); } };
     const asksIds = /JSON array of its ids/.test(calls.at(-1).body.messages[0].content);
     return ok({ choices: [{ message: { content: asksIds ? JSON.stringify(ids) : SETUP.reply || 'In /etc/shadow.' }, finish_reason: 'stop' }], usage: {} });
   }
-  if (/\/models$/.test(url) && !String(url).startsWith('/')) return ok({ data: [{ id: 'local-one' }] });
+  if (/\/models$/.test(url) && !String(url).startsWith('/')) return ok({ data: (SETUP.models || ['local-one']).map((id) => ({ id })) });
   if (SETUP.siteDown && /\/api\/certs/.test(url)) throw new TypeError('Failed to fetch');
   if (/\/api\/paths/.test(url)) return ok({ road: { name: 'Road', steps: [['cka'], ['ckad'], ['cks']] } });
   if (/\/topics\//.test(url)) return ok({ content: topic, exercises: '', generated_by: {} });
@@ -188,7 +188,8 @@ class OwnServerTests(unittest.TestCase):
     def test_the_openrouter_controls_switch_off_and_on(self):
         run = "$('oo').checked = %s; $('oc').value = '1024'; ownSave()"
         self.assertEqual(ask(store={}, run=run % "true")["off"], {"bk": True, "bm": True, "be": True})
-        self.assertEqual(ask(store=own(), run=run % "false")["off"], {"bk": False, "bm": False, "be": False})
+        back = f"$('be').disabled = $('bk').disabled = $('bm').disabled = true; {run % 'false'}"
+        self.assertEqual(ask(store=own(), run=back)["off"], {"bk": False, "bm": False, "be": False})
         self.assertEqual(ask(store={}, run=(run % "true") + "; globalThis.EXTRA = [$('oc').value, ownRead().ctx]")["extra"], [2048, 2048])
 
     def test_drawing_the_page_does_not_invent_an_estimate(self):
@@ -197,6 +198,9 @@ class OwnServerTests(unittest.TestCase):
     def test_what_the_server_or_the_form_says_is_text_not_html(self):
         bad = '"><img src=x onerror=alert(1)>'
         self.assertNotIn("<img", ask(store=own(model=bad))["now"])
+        self.assertNotIn("<img", ask(store=own(), http=500, why=bad)["now"])
+        listed = "$('oo').checked = true; $('ou').value = 'http://localhost:1/v1'; await ownTest(); globalThis.EXTRA = $('oml').innerHTML"
+        self.assertNotIn("<img", ask(store={}, models=[bad], run=listed)["extra"])
         form = ask(store=own(model=bad, url=bad, key=bad), run="globalThis.EXTRA = ownForm()")["extra"]
         self.assertNotIn("<img", form)
 
@@ -217,6 +221,33 @@ class OwnServerTests(unittest.TestCase):
         call, = chats(ask(store=own(ctx=2048), text="## Only\n" + "alpha beta " * 5000))
         self.assertIn("alpha beta", call["body"]["messages"][0]["content"])
         self.fits(call, 2048)
+
+    def test_real_topics_never_exceed_the_context(self):
+        # Uneven sections, as the corpus has: the lines that join them count too (one question in six was refused).
+        corpus = INDEX.parent.parent.parent / "certs"
+        cases = []
+        for path in sorted(corpus.glob("*/*/en/content.md"))[::40]:
+            text = path.read_text(encoding="utf-8")
+            for title in re.findall(r"^#{2,3} (.+)$", text, re.M)[:4]:
+                cases.append([text, title])
+        self.assertGreater(len(cases), 20)
+        run = f"""globalThis.EXTRA = []; for (const ctx of [2048, 8192, 16384]) {{ const own = {{ ctx }}, cases = {json.dumps(cases)};
+          for (const [text, q] of cases) {{ const m = (c) => [{{ content: c }}, {{ content: q }}];
+            const fit = ownFit(text, q, ownRoom(own, m(' '))); if (ownSize(m(fit.text)) + ownAnswer(own, BOT_CAP) + OWN_MARKUP > ctx || !fit.text) EXTRA.push([ctx, q]); }} }}"""
+        self.assertEqual(ask(store={}, run=run)["extra"], [])
+
+    def test_a_hash_inside_code_is_not_a_heading_and_long_sections_are_split(self):
+        run = "globalThis.EXTRA = [ownFit('## A\\n```\\n# comment\\nls\\n```\\n## B\\nx', 'q', 999).total, ownFit('## A\\n' + 'word '.repeat(4000), 'q', 99999).total]"
+        self.assertEqual(ask(store={}, run=run)["extra"], [2, 6])
+
+    def test_another_tab_does_not_move_a_ticked_box(self):
+        call, = chats(ask(store=own(), run="ownForm(); store.bot_own = JSON.stringify({ on: false }); await botAsk()"))
+        self.assertTrue(call["url"].startswith("http://localhost:11434/"))
+
+    def test_a_syllabus_that_fills_the_context_is_said_before_asking(self):
+        result = ask(store=own(ctx=2048), topic="", ids=[f"1.{i}" for i in range(200)])
+        self.assertEqual(chats(result), [])
+        self.assertIn("does not fit in the context", result["now"])
 
     def test_two_letter_commands_count_as_words(self):
         text = "\n".join(f"## Part {i}\n" + "river mountain " * 90 for i in range(40)) + "\n## Listing\nls shows files. " + "valley stone " * 90

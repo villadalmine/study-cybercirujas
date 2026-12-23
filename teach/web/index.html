@@ -667,7 +667,7 @@ function ownFit(text, question, room) {
   }, 0));
   const keep = []; let used = 0;
   for (const i of parts.map((_, k) => k).sort((a, b) => score[b] - score[a] || a - b)) {
-    const n = ownTokens(parts[i]);
+    const n = ownTokens(parts[i]) + 1;   // + 1: the blank line that joins it to the next
     if (used + n <= room) { keep.push(i); used += n; }
     else if (!keep.length) { parts[i] = ownClip(parts[i], room); keep.push(i); used = room; }
   }
@@ -688,7 +688,8 @@ function botHistory(own) {
 }
 
 function ownForm() {
-  const o = ownRead();
+  // From here on this tab obeys the box it shows, whatever another tab stores.
+  const o = OWN_FORM = ownRead();
   return `<details class="own"${o.on ? ' open' : ''}><summary>${t('ownTitle')}</summary>
     <p class="note">${t('ownNote')}</p>
     <label><input type="checkbox" id="oo"${o.on ? ' checked' : ''}> ${t('ownUse')}</label>
@@ -1360,6 +1361,8 @@ async function botAskSpanning(to, cert, q, intent) {
   ].filter(Boolean).join('\n\n') }];
   msgs.push(...botHistory(own));
   msgs.push({ role: 'user', content: q });
+  // No room for even one useful topic: say so before asking anything.
+  if (own && ownRoom(own, msgs) - 60 < OWN_TOPIC) throw new Error(t('ownLong'));
 
   const loaded = [];
   // Measured, not assumed: 16 of 18 models in models.yaml drive a tool
@@ -1394,7 +1397,7 @@ async function botAskSpanning(to, cert, q, intent) {
   // On a small context fewer topics, each with enough to be useful, and the note
   // under the answer names only those.
   const room = own ? ownRoom(own, msgs) - 60 : 0;
-  if (own) loaded.length = Math.min(loaded.length, Math.max(1, Math.floor(room / OWN_TOPIC)));
+  if (own) loaded.length = Math.min(loaded.length, Math.floor(room / OWN_TOPIC));
   const material = [], fits = [];
   for (const id of loaded) {
     const d = await api(`/api/certs/${cert}/topics/${encodeURIComponent(id)}?lang=${LANG}`);
