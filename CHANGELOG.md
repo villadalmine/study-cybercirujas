@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.12](https://github.com/villadalmine/study-cybercirujas/compare/v0.6.11...v0.6.12) (2026-12-23)
+
+
+### Features
+
+* **site:** the study bot can use the student's own OpenAI-compatible server ([#366](https://github.com/villadalmine/study-cybercirujas/issues/366)) ([ef0e6a6](https://github.com/villadalmine/study-cybercirujas/commit/ef0e6a6a6620064e6ba1b52882d3dac3683b7e9d)), closes [#365](https://github.com/villadalmine/study-cybercirujas/issues/365)
+
 ## [0.6.11](https://github.com/villadalmine/study-cybercirujas/compare/v0.6.10...v0.6.11) (2026-11-18)
 
 
