@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **[0.6.9](https://github.com/villadalmine/study-cybercirujas/compare/v0.6.8...v0.6.9) (2026-11-13)** (3 connections) — `CHANGELOG.md`
+- **[0.6.11](https://github.com/villadalmine/study-cybercirujas/compare/v0.6.10...v0.6.11) (2026-11-18)** (3 connections) — `CHANGELOG.md`
 - **Bug Fixes** (1 connections) — `CHANGELOG.md`
 - **Features** (1 connections) — `CHANGELOG.md`
 

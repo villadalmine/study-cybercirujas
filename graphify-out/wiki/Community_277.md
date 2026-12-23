@@ -1,34 +1,30 @@
 # Community 277
 
-> 9 nodes · cohesion 0.36
+> 6 nodes · cohesion 0.47
 
 ## Key Concepts
 
-- **ocr_pdf.py** (12 connections) — `scripts/ocr_pdf.py`
-- **ocr()** (7 connections) — `scripts/ocr_pdf.py`
-- **main()** (6 connections) — `scripts/ocr_pdf.py`
-- **embedded_text()** (4 connections) — `scripts/ocr_pdf.py`
-- **fetch()** (4 connections) — `scripts/ocr_pdf.py`
-- **Path** (3 connections)
-- **Read a PDF whose text cannot be extracted, by rendering it and running OCR.…** (1 connections) — `scripts/ocr_pdf.py`
-- **What the PDF's own text layer yields. Empty-ish means OCR is needed.** (1 connections) — `scripts/ocr_pdf.py`
-- **(text, engine). Renders each page, then reads the pixels.** (1 connections) — `scripts/ocr_pdf.py`
+- **WriteLab** (5 connections) — `tests/test_lab_contract_gen.py`
+- **.run_with()** (5 connections) — `tests/test_lab_contract_gen.py`
+- **complete()** (2 connections) — `tests/test_lab_contract_gen.py`
+- **.test_a_rejected_script_is_retried_with_its_problems()** (2 connections) — `tests/test_lab_contract_gen.py`
+- **.test_after_the_last_attempt_nothing_is_written_and_the_batch_may_retry()** (2 connections) — `tests/test_lab_contract_gen.py`
+- **.test_the_prompt_states_the_contract()** (1 connections) — `tests/test_lab_contract_gen.py`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (5 shared connections)
-- [Community 144](Community_144.md) (4 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 89](Community_89.md) (2 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/ocr_pdf.py`
+- `tests/test_lab_contract_gen.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (80%)
+- INFERRED: 2 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

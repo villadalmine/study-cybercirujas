@@ -1,60 +1,62 @@
 # Community 61
 
-> 28 nodes · cohesion 0.11
+> 58 nodes · cohesion 0.06
 
 ## Key Concepts
 
+- **pipeline.py** (40 connections) — `teach/core/pipeline.py`
 - **fix_corrupted_content.py** (29 connections) — `scripts/fix_corrupted_content.py`
 - **main()** (17 connections) — `scripts/fix_corrupted_content.py`
+- **load()** (17 connections) — `teach/core/pipeline.py`
+- **next_work.py** (13 connections) — `scripts/next_work.py`
+- **run_until_complete.py** (11 connections) — `scripts/run_until_complete.py`
+- **video_languages()** (10 connections) — `teach/core/pipeline.py`
 - **find_bad_combos()** (9 connections) — `scripts/fix_corrupted_content.py`
+- **budget()** (8 connections) — `teach/core/pipeline.py`
 - **render_ready_videos()** (7 connections) — `scripts/fix_corrupted_content.py`
+- **survey()** (7 connections) — `scripts/next_work.py`
 - **milestone()** (7 connections) — `teach/core/pipeline.py`
 - **milestone_targets()** (7 connections) — `teach/core/pipeline.py`
 - **_finish()** (6 connections) — `scripts/fix_corrupted_content.py`
+- **main()** (6 connections) — `scripts/run_until_complete.py`
+- **is_fatal()** (6 connections) — `teach/core/pipeline.py`
+- **me()** (6 connections) — `teach/core/pipeline.py`
+- **topics_per_run()** (6 connections) — `teach/core/pipeline.py`
 - **_cert_topic_ids()** (5 connections) — `scripts/fix_corrupted_content.py`
+- **main()** (5 connections) — `scripts/next_work.py`
+- **mine()** (5 connections) — `teach/core/pipeline.py`
+- **owner()** (5 connections) — `teach/core/pipeline.py`
 - **find_missing_videos()** (4 connections) — `scripts/fix_corrupted_content.py`
 - **_record_quota_block()** (4 connections) — `scripts/fix_corrupted_content.py`
 - **_refresh_status()** (4 connections) — `scripts/fix_corrupted_content.py`
-- **_usable_translate_backend()** (4 connections) — `scripts/fix_corrupted_content.py`
-- **in_milestone()** (4 connections) — `teach/core/pipeline.py`
-- **_publish_if_complete()** (3 connections) — `scripts/fix_corrupted_content.py`
-- **strip_fences_in_place()** (3 connections) — `scripts/fix_corrupted_content.py`
-- **A veces el backend envuelve la respuesta entera en ```markdown ... ``` (visto…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **[(cert, lang), ...] declared in pipeline.yaml but not rendered. Kept OUT of…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Detect and regenerate corrupt or missing content.md/exercises.md. Originally…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Produce videos for certifications whose content is finished. The unattended…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Ids de todos los topics del temario (frontmatter del .md), para poder detectar…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Write a generation-time limit into the quota history. Only `quota.py` wrote…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Everything that turns finished content into a published certification. One…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Ship a certification the moment it is finished, without being asked. Finishing…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **Regenerate docs/STATUS.md here, in the thing that does the work. It used to…** (1 connections) — `scripts/fix_corrupted_content.py`
-- **TRANSLATE_BACKEND if it can actually answer, else claude. A misconfigured…** (1 connections) — `scripts/fix_corrupted_content.py`
-- *... and 3 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (9 shared connections)
-- [Community 63](Community_63.md) (8 shared connections)
-- [Community 144](Community_144.md) (5 shared connections)
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 63](Community_63.md) (18 shared connections)
+- [Community 19](Community_19.md) (14 shared connections)
+- [Community 43](Community_43.md) (14 shared connections)
+- [Community 293](Community_293.md) (10 shared connections)
+- [Community 144](Community_144.md) (7 shared connections)
+- [Community 89](Community_89.md) (6 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
 - [Community 70](Community_70.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
 
 ## Source Files
 
 - `scripts/fix_corrupted_content.py`
+- `scripts/next_work.py`
+- `scripts/run_until_complete.py`
 - `teach/core/pipeline.py`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 193 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

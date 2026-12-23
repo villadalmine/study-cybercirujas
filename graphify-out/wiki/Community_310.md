@@ -4,21 +4,22 @@
 
 ## Key Concepts
 
-- **.test_the_release_exemption_reads_the_author_and_repo_from_the_event()** (3 connections) — `tests/test_check_pr.py`
-- **run()** (1 connections) — `tests/test_check_pr.py`
-- **Through main(): the event payload decides, and an exempt PR writes no runs file.** (1 connections) — `tests/test_check_pr.py`
+- **worst_case()** (4 connections) — `scripts/probe_models.py`
+- **_price()** (2 connections) — `scripts/probe_models.py`
+- **Upper bound in USD, assuming every model burns every cap it is offered. Printed…** (1 connections) — `scripts/probe_models.py`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/test_check_pr.py`
+- `scripts/probe_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

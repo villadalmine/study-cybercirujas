@@ -1,6 +1,6 @@
 # Community 15
 
-> 25 nodes · cohesion 0.09
+> 23 nodes · cohesion 0.10
 
 ## Key Concepts
 
@@ -9,13 +9,11 @@
 - **_strip_fence()** (8 connections) — `teach/core/generator.py`
 - **2026-07-19** (4 connections) — `docs/HISTORY.md`
 - **2026-07-27** (3 connections) — `docs/HISTORY.md`
-- **2026-08-03** (3 connections) — `docs/HISTORY.md`
 - **2026-07-11/12** (2 connections) — `docs/HISTORY.md`
 - **2026-07-29** (2 connections) — `docs/HISTORY.md`
 - **2026-09-10** (2 connections) — `docs/HISTORY.md`
 - **2026-09-14** (2 connections) — `docs/HISTORY.md`
 - **2026-09-17** (2 connections) — `docs/HISTORY.md`
-- **3. Audit — never skip this** (2 connections) — `docs/WORKFLOW.md`
 - **12e01a6 — Paths + Linux Foundation** (1 connections) — `docs/HISTORY.md`
 - **1d4bd14 — Multilingual + Deploy** (1 connections) — `docs/HISTORY.md`
 - **2026-07-28** (1 connections) — `docs/HISTORY.md`
@@ -34,27 +32,26 @@
 
 - [Community 7](Community_7.md) (7 shared connections)
 - [Community 21](Community_21.md) (3 shared connections)
+- [Community 257](Community_257.md) (2 shared connections)
 - [Community 74](Community_74.md) (2 shared connections)
-- [Community 257](Community_257.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
 - [Community 59](Community_59.md) (1 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
-- [Community 217](Community_217.md) (1 shared connections)
 - [Community 63](Community_63.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 69](Community_69.md) (1 shared connections)
+- [Community 110](Community_110.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HISTORY.md`
-- `docs/WORKFLOW.md`
 - `teach/core/generator.py`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (73%)
-- INFERRED: 15 (27%)
+- EXTRACTED: 39 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

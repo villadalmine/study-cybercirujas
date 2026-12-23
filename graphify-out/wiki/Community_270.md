@@ -1,6 +1,6 @@
 # Community 270
 
-> 12 nodes · cohesion 0.33
+> 13 nodes · cohesion 0.31
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **main()** (9 connections) — `scripts/pr_check.py`
 - **run()** (5 connections) — `scripts/pr_check.py`
 - **check()** (4 connections) — `scripts/pr_check.py`
+- **label()** (4 connections) — `scripts/pr_check.py`
 - **verify_ci_commands()** (4 connections) — `scripts/pr_check.py`
 - **changed()** (3 connections) — `scripts/pr_check.py`
 - **graph_status()** (3 connections) — `scripts/pr_check.py`
@@ -20,7 +21,8 @@
 ## Relationships
 
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 146](Community_146.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 - [Community 89](Community_89.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
 - [Community 144](Community_144.md) (1 shared connections)
@@ -32,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 30 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

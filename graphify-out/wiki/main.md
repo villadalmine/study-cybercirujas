@@ -2,7 +2,7 @@
 
 > God node · 32 connections · `scripts/check_pr.py`
 
-**Community:** [Community 32](Community_32.md)
+**Community:** [Community 62](Community_62.md)
 
 ## Connections by Relation
 

@@ -1,6 +1,6 @@
 # Community 215
 
-> 54 nodes · cohesion 0.06
+> 56 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,24 +29,27 @@
 - **.test_since_is_the_first_day_and_never_moves()** (3 connections) — `tests/test_bot_stats.py`
 - **.test_the_breakdown_counts_each_characteristic_independently()** (3 connections) — `tests/test_bot_stats.py`
 - **.test_extra_trusted_hops_and_missing_header()** (3 connections) — `tests/test_catalog_cache_ratelimit.py`
-- *... and 29 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (11 shared connections)
-- [Community 125](Community_125.md) (5 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
+- [Community 43](Community_43.md) (13 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
 - [Community 70](Community_70.md) (3 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 45](Community_45.md) (2 shared connections)
 - [Community 12](Community_12.md) (2 shared connections)
 - [Community 89](Community_89.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
 - [Community 259](Community_259.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/AGENT-GUIDE.md`
+- `docs/AGENTIC_TOOLING_STUDY.md`
 - `teach/core/bot_stats.py`
 - `teach/core/ratelimit.py`
 - `tests/test_bot_stats.py`
@@ -54,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 112 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 114 (96%)
+- INFERRED: 5 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

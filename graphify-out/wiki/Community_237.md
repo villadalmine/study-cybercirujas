@@ -1,28 +1,31 @@
 # Community 237
 
-> 5 nodes · cohesion 0.40
+> 6 nodes · cohesion 0.33
 
 ## Key Concepts
 
-- **AGENTS.md** (5 connections) — `AGENTS.md`
-- **Work flow** (2 connections) — `AGENTS.md`
-- **Hard rules for agents** (1 connections) — `AGENTS.md`
-- **Read in this order** (1 connections) — `AGENTS.md`
-- **Where things live** (1 connections) — `AGENTS.md`
+- **test_corpus.py** (9 connections) — `tests/test_corpus.py`
+- **ContractTests** (3 connections) — `tests/test_corpus.py`
+- **.test_it_is_the_four_functions_the_design_names()** (1 connections) — `tests/test_corpus.py`
+- **.test_nothing_in_the_contract_can_write()** (1 connections) — `tests/test_corpus.py`
+- **The four functions a study agent gets — and the boundary around them. Phase 2…** (1 connections) — `tests/test_corpus.py`
+- **inspect** (1 connections)
 
 ## Relationships
 
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 55](Community_55.md) (2 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `AGENTS.md`
+- `tests/test_corpus.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

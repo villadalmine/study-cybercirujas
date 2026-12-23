@@ -1,6 +1,6 @@
 # Community 7
 
-> 35 nodes · cohesion 0.12
+> 36 nodes · cohesion 0.11
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **authored()** (6 connections) — `teach/core/quality.py`
 - **_topic_context()** (5 connections) — `teach/core/generator.py`
 - **_write_meta()** (5 connections) — `teach/core/generator.py`
+- **generate_cert()** (4 connections) — `teach/core/generator.py`
 - **_system()** (4 connections) — `teach/core/generator.py`
 - **Completer** (4 connections)
 - **Content generation** (4 connections) — `docs/FAQ.md`
@@ -28,23 +29,22 @@
 - **Path** (2 connections)
 - **Exception** (1 connections)
 - **Content generator — interchangeable backends. Backends (env TEACH_BACKEND or…** (1 connections) — `teach/core/generator.py`
-- **Translate an existing topic instead of re-authoring it. `generate_topic` never…** (1 connections) — `teach/core/generator.py`
-- *... and 10 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 244](Community_244.md) (10 shared connections)
-- [Community 43](Community_43.md) (8 shared connections)
+- [Community 43](Community_43.md) (9 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
 - [Community 15](Community_15.md) (7 shared connections)
 - [Community 21](Community_21.md) (7 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 134](Community_134.md) (6 shared connections)
-- [Community 0](Community_0.md) (4 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 142](Community_142.md) (6 shared connections)
+- [Community 138](Community_138.md) (6 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 0](Community_0.md) (5 shared connections)
+- [Community 134](Community_134.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
 - [video.py](video.py.md) (4 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 63](Community_63.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 164 (91%)
+- EXTRACTED: 166 (91%)
 - INFERRED: 17 (9%)
 - AMBIGUOUS: 0 (0%)
 

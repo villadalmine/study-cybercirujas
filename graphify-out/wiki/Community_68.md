@@ -1,11 +1,12 @@
 # Community 68
 
-> 15 nodes · cohesion 0.13
+> 16 nodes · cohesion 0.12
 
 ## Key Concepts
 
 - **The phases** (16 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Phase 1 — SHIPPED 2026-09-09** (2 connections) — `docs/STUDY_BOT_DESIGN.md`
+- **Re-probing, and two things the second run taught (2026-09-14)** (2 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Can it read what we send it? (2026-09-11, second pass)** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Phase 1.5 — BUILT 2026-09-14 (option A)** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Phase 1.5 — closing the loop: checks that improve the page** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
@@ -22,9 +23,9 @@
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

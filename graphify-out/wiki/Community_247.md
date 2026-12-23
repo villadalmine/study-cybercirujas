@@ -1,12 +1,13 @@
 # Community 247
 
-> 13 nodes · cohesion 0.15
+> 14 nodes · cohesion 0.14
 
 ## Key Concepts
 
 - **Upgrade plan: LPIC canonical objective pages** (6 connections) — `docs/upgrades/lpic-canonical-pages.md`
 - **lpic-1** (5 connections) — `docs/upgrades/lpic-canonical-pages.md`
 - **lpic-2** (4 connections) — `docs/upgrades/lpic-canonical-pages.md`
+- **lpic-canonical-pages.md** (2 connections) — `docs/upgrades/lpic-canonical-pages.md`
 - **Rules (from the code, not judgment)** (2 connections) — `docs/upgrades/lpic-canonical-pages.md`
 - **Counts** (1 connections) — `docs/upgrades/lpic-canonical-pages.md`
 - **Flow** (1 connections) — `docs/upgrades/lpic-canonical-pages.md`
@@ -20,8 +21,8 @@
 
 ## Relationships
 
-- [Community 144](Community_144.md) (1 shared connections)
 - [Community 132](Community_132.md) (1 shared connections)
+- [Community 144](Community_144.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,7 +30,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
+- EXTRACTED: 14 (93%)
 - INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 

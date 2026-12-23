@@ -1,32 +1,31 @@
 # Community 213
 
-> 6 nodes · cohesion 0.33
+> 7 nodes · cohesion 0.29
 
 ## Key Concepts
 
-- **state()** (5 connections) — `scripts/check_versions.py`
-- **_same_version()** (4 connections) — `scripts/check_versions.py`
-- **.setUp()** (3 connections) — `tests/test_labs_host_guard.py`
-- **parts()** (1 connections) — `scripts/check_versions.py`
-- **True/False if both versions are known and comparable, else None. "3.0" and…** (1 connections) — `scripts/check_versions.py`
-- **current | outdated | unknown. `unknown` is a real answer and is reported as…** (1 connections) — `scripts/check_versions.py`
+- **html_lines()** (9 connections) — `scripts/curriculum_diff.py`
+- **__init__()** (3 connections) — `scripts/curriculum_diff.py`
+- **handle_data()** (1 connections) — `scripts/curriculum_diff.py`
+- **handle_endtag()** (1 connections) — `scripts/curriculum_diff.py`
+- **handle_startendtag()** (1 connections) — `scripts/curriculum_diff.py`
+- **handle_starttag()** (1 connections) — `scripts/curriculum_diff.py`
+- **The visible text of an HTML page, one line per block, whitespace collapsed,…** (1 connections) — `scripts/curriculum_diff.py`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 22](Community_22.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
+- [Community 105](Community_105.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/check_versions.py`
-- `tests/test_labs_host_guard.py`
+- `scripts/curriculum_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

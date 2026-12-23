@@ -1,59 +1,46 @@
 # Community 32
 
-> 63 nodes · cohesion 0.06
+> 16 nodes · cohesion 0.13
 
 ## Key Concepts
 
-- **check_pr.py** (63 connections) — `scripts/check_pr.py`
-- **main()** (32 connections) — `scripts/check_pr.py`
 - **check()** (14 connections) — `scripts/check_pr.py`
-- **docs_impact()** (7 connections) — `scripts/check_pr.py`
-- **is_bot_pr()** (7 connections) — `scripts/check_pr.py`
-- **sections()** (7 connections) — `scripts/check_pr.py`
-- **cited_runs()** (6 connections) — `scripts/check_pr.py`
-- **upgrade_specs()** (6 connections) — `scripts/check_pr.py`
 - **Path** (6 connections)
-- **base_texts()** (5 connections) — `scripts/check_pr.py`
-- **dco()** (5 connections) — `scripts/check_pr.py`
-- **impact()** (5 connections) — `scripts/check_pr.py`
-- **noreply()** (5 connections) — `scripts/check_pr.py`
 - **quality_only()** (5 connections) — `scripts/check_pr.py`
-- **renamed_from()** (5 connections) — `scripts/check_pr.py`
-- **repo_prose()** (5 connections) — `scripts/check_pr.py`
-- **site_impact()** (5 connections) — `scripts/check_pr.py`
-- **commits_of()** (4 connections) — `scripts/check_pr.py`
 - **declared()** (4 connections) — `scripts/check_pr.py`
 - **declared_scope()** (4 connections) — `scripts/check_pr.py`
 - **disclosure()** (4 connections) — `scripts/check_pr.py`
-- **gh_api()** (4 connections) — `scripts/check_pr.py`
-- **image_paths()** (4 connections) — `scripts/check_pr.py`
-- **is_prose()** (4 connections) — `scripts/check_pr.py`
-- **is_release_please()** (4 connections) — `scripts/check_pr.py`
-- *... and 38 more nodes in this community*
+- **material_dirs()** (4 connections) — `scripts/check_pr.py`
+- **read_labels()** (4 connections) — `scripts/check_pr.py`
+- **read_milestone()** (4 connections) — `scripts/check_pr.py`
+- **Contributing** (2 connections) — `docs/FAQ.md`
+- **`- Key: value` lines of the Provenance section, lower-cased keys.** (1 connections) — `scripts/check_pr.py`
+- **meta.yaml files that are the only change in their topic/language and differ…** (1 connections) — `scripts/check_pr.py`
+- **The AI disclosure, on every PR: `Author: human|ai`, and for ai the tool and the…** (1 connections) — `scripts/check_pr.py`
+- **The one scope the Scope section declares, and the problems if it is not exactly…** (1 connections) — `scripts/check_pr.py`
+- **The title `gh api .../issues/N --jq '.milestone.title // empty'` writes; empty…** (1 connections) — `scripts/check_pr.py`
+- **One label per line, as `gh api .../labels --jq '.[].name'` writes them.** (1 connections) — `scripts/check_pr.py`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (14 shared connections)
-- [Community 144](Community_144.md) (9 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 267](Community_267.md) (5 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 164](Community_164.md) (3 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 258](Community_258.md) (3 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 89](Community_89.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
+- [Community 267](Community_267.md) (9 shared connections)
+- [Community 62](Community_62.md) (6 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 63](Community_63.md) (2 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 156](Community_156.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/FAQ.md`
 - `scripts/check_pr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 170 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 40 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---
