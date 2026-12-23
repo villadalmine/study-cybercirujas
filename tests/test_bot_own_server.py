@@ -244,6 +244,13 @@ class OwnServerTests(unittest.TestCase):
             for call in chats(result):
                 self.assertIn("Use ONLY the material", call["body"]["messages"][0]["content"])
 
+    def test_a_question_without_material_is_measured_too(self):
+        run = "$('bx').value = 'none'; await botAsk()"
+        self.assertEqual(len(chats(ask(store=own(ctx=2048), q="hello", run=run))), 1)
+        result = ask(store=own(ctx=2048), q="hashes " * 900, run=run)
+        self.assertEqual(chats(result), [])
+        self.assertIn("does not fit in the context", result["now"])
+
     def test_one_huge_section_sends_its_beginning(self):
         call, = chats(ask(store=own(ctx=2048), text="## Only\n" + "alpha beta " * 5000))
         self.assertIn("alpha beta", call["body"]["messages"][0]["content"])
@@ -269,6 +276,8 @@ class OwnServerTests(unittest.TestCase):
         lines = "## A\n" + "\n".join(f"line {i} of a long section" for i in range(900)) + "\n## B\n" + "other " * 3000
         text = ask(store={}, run=f"globalThis.EXTRA = ownFit({json.dumps(lines)}, 'line', 9000).text")["extra"]
         self.assertIn(lines[:20000], text)   # what goes together arrives as it was written
+        few = ask(store={}, run=f"globalThis.EXTRA = ownFit({json.dumps(lines.split("## B")[0])}, 'line', 4500).text")["extra"]
+        self.assertEqual(set(few.split("\n")) - set(lines.split("\n")) - {""}, set())   # no line cut inside
 
     def test_another_tab_does_not_move_a_ticked_box(self):
         call, = chats(ask(store=own(), run="ownForm(); store.bot_own = JSON.stringify({ on: false }); await botAsk()"))
