@@ -691,8 +691,8 @@ const ownPart = (fits) => fits.some((f) => f.cut)
 //
 // An own server gets at most a quarter of its context in turns, always leaving
 // room for a useful topic (`rest` is what else the request carries). The last
-// turn is shortened rather than dropped, so "and the second one?" still means
-// something, and `cut` makes the page say it.
+// turn is shortened while there is room, so "and the second one?" still means
+// something, and left out when there is none; `cut` makes the page say it.
 const botPlace = (own) => (own ? own.url : 'openrouter');
 function botHistory(own, rest) {
   if (!$('bh').checked) return [];
