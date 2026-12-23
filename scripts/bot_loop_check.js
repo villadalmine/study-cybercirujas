@@ -100,8 +100,8 @@ eval(script + `
     if (!picked) throw new Error('${MODEL} is not in models.yaml');
     const slug = ${JSON.stringify(PATH_SLUG)};
     const answer = slug
-      ? await botAskCareer(KEY, slug, ${JSON.stringify(QUESTION)}, 'plan')
-      : await botAskSpanning(KEY, ${JSON.stringify(CERT)}, ${JSON.stringify(QUESTION)}, null);
+      ? await botAskCareer({ key: KEY, own: null }, slug, ${JSON.stringify(QUESTION)}, 'plan')
+      : await botAskSpanning({ key: KEY, own: null }, ${JSON.stringify(CERT)}, ${JSON.stringify(QUESTION)}, null);
     return { answer,
              tools: picked.tools,
              certs: slug ? BOT_MAX_CERTS : null,

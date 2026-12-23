@@ -235,6 +235,20 @@ pays nothing. It is the easiest option, but your questions do go to a third
 party. Model tiers, prices and the free models are shown before you send:
 [docs/STUDY_BOT_DESIGN.md](STUDY_BOT_DESIGN.md).
 
+**Sovereign variant: your own server.** On the same page, "Use my own server"
+sends the questions to any OpenAI-compatible address instead, with no OpenRouter
+key. For example, with Ollama on your machine:
+
+```bash
+OLLAMA_ORIGINS=https://study.cybercirujas.club OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+```
+
+Address `http://localhost:11434/v1`, the model you pulled, and as context the
+same number you gave the server: Ollama's own default can be 4096, and it cuts a
+longer question without saying so. Safari does not let an https page reach
+`http://localhost`; use Chrome or Firefox. "Test" lists the models the server has. If you run the site
+yourself, allow its address instead (`http://localhost:8000`).
+
 ## REST API
 
 Same data as the site, JSON, `GET`, no key. Hosted at

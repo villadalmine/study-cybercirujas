@@ -19,6 +19,10 @@
  *   node scripts/bot_browser_check.js                       # against production
  *   node scripts/bot_browser_check.js --url http://localhost:8000/
  *   node scripts/bot_browser_check.js --shape topic|cert|career
+ *
+ * Against the student's own server instead of OpenRouter: free, needs no .env.
+ *   node scripts/bot_browser_check.js --url http://localhost:8000/ \
+ *     --own http://localhost:11434/v1 --own-model qwen3.5:4b [--own-ctx 8192]
  */
 const fs = require('fs');
 const path = require('path');
@@ -32,7 +36,9 @@ const URL_ = arg('url', 'https://study.cybercirujas.club/');
 const ONLY = arg('shape', null);
 const PORT = arg('port', '9222');
 
-const line = fs.readFileSync(path.join(REPO, '.env'), 'utf8').split('\n')
+const OWN = arg('own', null);
+
+const line = OWN ? 'LITELLM_API_KEY_BOT=' : fs.readFileSync(path.join(REPO, '.env'), 'utf8').split('\n')
   .find((l) => l.startsWith('LITELLM_API_KEY_BOT='));
 if (!line) { console.error('LITELLM_API_KEY_BOT is not in .env'); process.exit(2); }
 const KEY = line.split('=')[1].trim();
@@ -85,7 +91,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   for (const shape of SHAPES.filter((s) => !ONLY || s.name === ONLY)) {
     await send('Page.navigate', { url: URL_ });
     await wait(6000);
-    await evaluate(`localStorage.setItem('or_key', ${JSON.stringify(KEY)})`);
+    await evaluate(OWN
+      ? `localStorage.removeItem('or_key'); localStorage.setItem('bot_own', ${JSON.stringify(JSON.stringify(
+          { on: true, url: OWN, model: arg('own-model', ''), ctx: Number(arg('own-ctx', 8192)) }))})`
+      : `localStorage.removeItem('bot_own'); localStorage.setItem('or_key', ${JSON.stringify(KEY)})`);
     await evaluate('go(showBot)');
     await wait(3000);
     await evaluate(`(() => { const c = document.getElementById('bc');
@@ -94,14 +103,21 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await evaluate(`(() => { const t = document.getElementById('bt');
       t.value = ${JSON.stringify(shape.topic)}; if (t.onchange) t.onchange();
       document.getElementById('bq').value = ${JSON.stringify(shape.q)}; })()`);
+    const started = Date.now();
     await evaluate('botAsk()');            // the button, not the internals
-    await wait(shape.name === 'career' ? 150000 : 60000);
+    // `bnow` keeps its id only while the answer is on its way.
+    const limit = started + (OWN ? 600000 : 150000);
+    while (Date.now() < limit && await evaluate(`!!document.getElementById('bnow')`)) await wait(500);
 
     const text = await evaluate(
       `document.getElementById('bout').textContent.replace(/\\s+/g, ' ')`) || '';
     const answered = shape.expect.test(text);
-    const errored = /error/i.test(text) || errors.length;
-    console.log(`${shape.name.padEnd(7)} ${answered && !errored ? 'OK  ' : 'FAIL'} ${text.slice(0, 150)}`);
+    // The two headings the page puts on a failure. Not the bare word: an exercise
+    // about RBAC says "error" and is a good answer.
+    const errored = /OpenRouter error|did not answer correctly/i.test(text) || errors.length;
+    const took = `${((Date.now() - started) / 1000).toFixed(0)}s`;
+    console.log(`${shape.name.padEnd(7)} ${answered && !errored ? 'OK  ' : 'FAIL'} ${took.padStart(4)} ${text.slice(0, 150)}`
+                + (OWN ? ` … ${text.slice(-90)}` : ''));
     if (!answered || errored) {
       failed += 1;
       if (errors.length) console.log(`        page errors: ${errors.slice(0, 3).join(' | ')}`);
