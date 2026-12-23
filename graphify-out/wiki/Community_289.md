@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **test_smoke.py** (14 connections) — `tests/test_smoke.py`
-- **urllib_request** (10 connections)
+- **urllib_error** (6 connections)
 - **socket** (5 connections)
 - **_free_port()** (3 connections) — `tests/test_smoke.py`
 - **.setUpClass()** (2 connections) — `tests/test_smoke.py`
@@ -13,18 +13,17 @@
 
 ## Relationships
 
-- [Community 43](Community_43.md) (4 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
 - [Community 249](Community_249.md) (3 shared connections)
 - [Community 25](Community_25.md) (2 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
 - [Community 70](Community_70.md) (1 shared connections)
 - [Community 144](Community_144.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
 - [Community 279](Community_279.md) (1 shared connections)
 - [Community 127](Community_127.md) (1 shared connections)
-- [Community 265](Community_265.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
 - [Community 59](Community_59.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

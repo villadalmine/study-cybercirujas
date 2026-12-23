@@ -14,11 +14,9 @@
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,14 +1,12 @@
 # Community 8
 
-> 18 nodes · cohesion 0.20
+> 16 nodes · cohesion 0.21
 
 ## Key Concepts
 
 - **scaffold()** (15 connections) — `teach/core/labs.py`
 - **validate_spec()** (13 connections) — `teach/core/labs.py`
 - **ContractTests** (11 connections) — `tests/test_labs.py`
-- **lab_dir()** (11 connections) — `teach/core/labs.py`
-- **Path** (11 connections)
 - **.test_malformed_nested_fields_are_reported_not_raised()** (4 connections) — `tests/test_labs.py`
 - **.test_a_broken_lab_is_reported()** (3 connections) — `tests/test_labs.py`
 - **.test_a_script_that_does_not_parse_is_reported()** (3 connections) — `tests/test_labs.py`
@@ -25,16 +23,13 @@
 
 ## Relationships
 
-- [Community 121](Community_121.md) (15 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 121](Community_121.md) (8 shared connections)
+- [Community 0](Community_0.md) (2 shared connections)
+- [Community 63](Community_63.md) (2 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 134](Community_134.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
 - [Community 144](Community_144.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +38,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
+- EXTRACTED: 41 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

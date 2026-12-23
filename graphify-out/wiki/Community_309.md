@@ -4,17 +4,17 @@
 
 ## Key Concepts
 
-- **.test_the_bot_exemption_reads_the_author_and_repo_from_the_event()** (3 connections) — `tests/test_check_pr.py`
-- **run()** (1 connections) — `tests/test_check_pr.py`
-- **Through main(): the event payload decides, and an exempt PR writes no runs file.** (1 connections) — `tests/test_check_pr.py`
+- **[0.6.9](https://github.com/villadalmine/study-cybercirujas/compare/v0.6.8...v0.6.9) (2026-11-13)** (3 connections) — `CHANGELOG.md`
+- **Bug Fixes** (1 connections) — `CHANGELOG.md`
+- **Features** (1 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/test_check_pr.py`
+- `CHANGELOG.md`
 
 ## Audit Trail
 

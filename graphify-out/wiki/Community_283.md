@@ -1,28 +1,26 @@
 # Community 283
 
-> 6 nodes · cohesion 0.33
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- **Pull requests** (7 connections) — `CONTRIBUTING.md`
-- **Agents** (1 connections) — `CONTRIBUTING.md`
-- **How big is my change?** (1 connections) — `CONTRIBUTING.md`
-- **Labels** (1 connections) — `CONTRIBUTING.md`
-- **Size and scope** (1 connections) — `CONTRIBUTING.md`
-- **Triage and response times** (1 connections) — `CONTRIBUTING.md`
+- **BelowTopicLevel** (4 connections) — `tests/test_curriculum_diff.py`
+- **.test_headings_banners_answers_and_bare_companions_are_technical()** (2 connections) — `tests/test_curriculum_diff.py`
+- **.test_fenced_hash_lines_are_not_headings_and_labs_are_scanned()** (1 connections) — `tests/test_curriculum_diff.py`
+- **.test_sections_and_version_lines()** (1 connections) — `tests/test_curriculum_diff.py`
+- **#318/#319 review: label lines were moved by no scope; a bare minor below is…** (1 connections) — `tests/test_curriculum_diff.py`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
-- `CONTRIBUTING.md`
+- `tests/test_curriculum_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

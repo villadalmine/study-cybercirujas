@@ -16,10 +16,10 @@
 
 - [Community 89](Community_89.md) (2 shared connections)
 - [Community 70](Community_70.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Community 63](Community_63.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 

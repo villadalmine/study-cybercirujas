@@ -1,10 +1,10 @@
 # Community 232
 
-> 10 nodes · cohesion 0.20
+> 11 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- **Study bot — design** (8 connections) — `docs/STUDY_BOT_DESIGN.md`
+- **Study bot — design** (9 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Operating it** (4 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Tools / function calling — evaluated 2026-09-09** (2 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Alternatives considered** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
@@ -13,6 +13,7 @@
 - **How it is maintained** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Is it all API?** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **The insight: explicit selection replaces retrieval** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
+- **The student's own server (2026-12-22)** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
 - **Two harnesses, not one (the distinction that sets the phases)** (1 connections) — `docs/STUDY_BOT_DESIGN.md`
 
 ## Relationships
@@ -27,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
+- EXTRACTED: 12 (92%)
 - INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 

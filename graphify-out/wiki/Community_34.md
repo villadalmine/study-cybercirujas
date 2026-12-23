@@ -1,6 +1,6 @@
 # Community 34
 
-> 62 nodes · cohesion 0.05
+> 60 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,34 +29,32 @@
 - **changed()** (3 connections) — `scripts/check_groundedness.py`
 - **download()** (3 connections) — `scripts/check_groundedness.py`
 - **guardian()** (3 connections) — `scripts/check_groundedness.py`
-- *... and 37 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (6 shared connections)
+- [Community 43](Community_43.md) (8 shared connections)
 - [Community 144](Community_144.md) (5 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
 - [Community 89](Community_89.md) (2 shared connections)
 - [Community 249](Community_249.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 74](Community_74.md) (1 shared connections)
 - [Community 70](Community_70.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
 - `scripts/check_groundedness.py`
-- `tests/lab/test_kc_meta.py`
 - `tests/lab/test_killercoda_publish.py`
-- `tests/lab/test_runner_guard.py`
 - `tests/test_upgrade_versions.py`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (98%)
+- EXTRACTED: 129 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

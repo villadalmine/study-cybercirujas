@@ -1,6 +1,6 @@
 # Community 165
 
-> 19 nodes · cohesion 0.24
+> 18 nodes · cohesion 0.25
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **test_kc_envs_allowlist.py** (16 connections) — `tests/lab/test_kc_envs_allowlist.py`
 - **validate_envs()** (12 connections) — `teach/lab/export_killercoda.py`
 - **_envs()** (9 connections) — `tests/lab/test_kc_envs_allowlist.py`
-- **copy** (8 connections)
 - **test_urls_outside_the_allowlist_or_with_dot_segments()** (6 connections) — `tests/lab/test_kc_envs_allowlist.py`
 - **url_allowed()** (5 connections) — `teach/lab/export_killercoda.py`
 - **test_bad_cilium_tag_reaching_cilium_install()** (5 connections) — `tests/lab/test_kc_envs_allowlist.py`
@@ -26,18 +25,17 @@
 
 ## Relationships
 
-- [Community 18](Community_18.md) (8 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
 - [Community 111](Community_111.md) (6 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
 - [Community 144](Community_144.md) (2 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 72](Community_72.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
 - [Community 56](Community_56.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (100%)
+- EXTRACTED: 68 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

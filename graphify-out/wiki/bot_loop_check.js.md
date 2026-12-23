@@ -14,8 +14,8 @@
 - **arg()** (1 connections) — `scripts/bot_loop_check.js`
 - **fs** (1 connections) — `scripts/bot_browser_check.js`
 - **KEY** (1 connections) — `scripts/bot_browser_check.js`
-- **line** (1 connections) — `scripts/bot_browser_check.js`
 - **ONLY** (1 connections) — `scripts/bot_browser_check.js`
+- **OWN** (1 connections) — `scripts/bot_browser_check.js`
 - **path** (1 connections) — `scripts/bot_browser_check.js`
 - **PORT** (1 connections) — `scripts/bot_browser_check.js`
 - **REPO** (1 connections) — `scripts/bot_browser_check.js`

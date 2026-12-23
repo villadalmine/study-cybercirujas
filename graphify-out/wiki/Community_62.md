@@ -1,51 +1,47 @@
 # Community 62
 
-> 22 nodes · cohesion 0.16
+> 14 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- **release_notes.py** (27 connections) — `scripts/release_notes.py`
-- **publish()** (16 connections) — `scripts/release_notes.py`
-- **open_reset_pr()** (7 connections) — `scripts/release_notes.py`
-- **parse_sections()** (7 connections) — `scripts/release_notes.py`
-- **file_at()** (6 connections) — `scripts/release_notes.py`
-- **remove_published()** (5 connections) — `scripts/release_notes.py`
-- **compose()** (4 connections) — `scripts/release_notes.py`
-- **maintainers()** (4 connections) — `scripts/release_notes.py`
-- **base64** (4 connections)
-- **merge_body()** (3 connections) — `scripts/release_notes.py`
-- **pr_numbers()** (3 connections) — `scripts/release_notes.py`
-- **previous_tag()** (3 connections) — `scripts/release_notes.py`
-- **thanks_lines()** (3 connections) — `scripts/release_notes.py`
-- **key()** (1 connections) — `scripts/release_notes.py`
-- **The human half of the GitHub Release notes (CONTRIBUTING -> Releases). Run by…** (1 connections) — `scripts/release_notes.py`
-- **{heading: [content lines]} for the sections with at least one line outside…** (1 connections) — `scripts/release_notes.py`
-- **Every @login in CODEOWNERS, lowercase, without the '@'. Teams (@org/team) are…** (1 connections) — `scripts/release_notes.py`
-- **PR numbers from squash-merge subjects `type(scope): title (#N)`, in order, once…** (1 connections) — `scripts/release_notes.py`
-- **`- @user (#N, #M)` per merged PR author who is not a maintainer, a bot or…** (1 connections) — `scripts/release_notes.py`
-- **The block that goes on top of the release body; "" when there is nothing to say.** (1 connections) — `scripts/release_notes.py`
-- **The block, a `---`, then release-please's changelog. Applied twice: unchanged.** (1 connections) — `scripts/release_notes.py`
-- **NEXT.md on main minus the lines that were published; lines added since the tag…** (1 connections) — `scripts/release_notes.py`
+- **main()** (32 connections) — `scripts/check_pr.py`
+- **upgrade_specs()** (6 connections) — `scripts/check_pr.py`
+- **base_texts()** (5 connections) — `scripts/check_pr.py`
+- **commits_of()** (4 connections) — `scripts/check_pr.py`
+- **objectives_urls()** (4 connections) — `scripts/check_pr.py`
+- **tracked_versions()** (4 connections) — `scripts/check_pr.py`
+- **changed_files()** (3 connections) — `scripts/check_pr.py`
+- **code_lines_changed()** (3 connections) — `scripts/check_pr.py`
+- **head_catalog()** (2 connections) — `scripts/check_pr.py`
+- **{path: its text at `base`} (None when it did not exist), in one `git cat-file…** (1 connections) — `scripts/check_pr.py`
+- **cert key -> tracked_version of a catalog.yaml text (the head's, for the…** (1 connections) — `scripts/check_pr.py`
+- **{milestone: {cert: {"version", "url"}}} of every docs/upgrades/*.yaml spec ON…** (1 connections) — `scripts/check_pr.py`
+- **cert key -> sources.objectives of a catalog.yaml text (the head's, for the…** (1 connections) — `scripts/check_pr.py`
+- **The non-merge commits of base..HEAD: sha, author email, committer email,…** (1 connections) — `scripts/check_pr.py`
 
 ## Relationships
 
-- [Community 173](Community_173.md) (15 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 140](Community_140.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 267](Community_267.md) (10 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 144](Community_144.md) (5 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 139](Community_139.md) (3 shared connections)
+- [Community 63](Community_63.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 - [Community 89](Community_89.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/release_notes.py`
+- `scripts/check_pr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (89%)
-- INFERRED: 7 (11%)
+- EXTRACTED: 53 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

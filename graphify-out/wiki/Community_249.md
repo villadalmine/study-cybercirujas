@@ -1,6 +1,6 @@
 # Community 249
 
-> 18 nodes · cohesion 0.21
+> 20 nodes · cohesion 0.18
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **main()** (5 connections) — `scripts/check_citations.py`
 - **write_meta_pins()** (5 connections) — `scripts/check_citations.py`
 - **section()** (5 connections) — `teach/core/references.py`
+- **urllib_parse** (5 connections)
 - **changed_content_files()** (4 connections) — `scripts/check_citations.py`
 - **citations()** (4 connections) — `scripts/check_citations.py`
 - **Path** (4 connections)
@@ -16,6 +17,7 @@
 - **fetch_sha256()** (3 connections) — `scripts/check_citations.py`
 - **host_of()** (3 connections) — `scripts/check_citations.py`
 - **is_official()** (3 connections) — `scripts/check_citations.py`
+- **source_domains()** (3 connections) — `scripts/check_citations.py`
 - **is_pinned()** (2 connections) — `scripts/check_citations.py`
 - **render_issue_body()** (2 connections) — `scripts/check_citations.py`
 - **status()** (2 connections) — `scripts/check_citations.py`
@@ -27,13 +29,13 @@
 
 - [Community 262](Community_262.md) (4 shared connections)
 - [Community 43](Community_43.md) (4 shared connections)
-- [Community 268](Community_268.md) (3 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
+- [Community 63](Community_63.md) (3 shared connections)
 - [Community 289](Community_289.md) (3 shared connections)
 - [Community 70](Community_70.md) (3 shared connections)
 - [Community 144](Community_144.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 - [Community 89](Community_89.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
 - [Community 34](Community_34.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
@@ -45,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 70 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
